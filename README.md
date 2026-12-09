@@ -10,6 +10,8 @@ Clipivo cuts every appearance of one person out of your videos, automatically. G
 
 ### [Download for Windows, Linux and macOS](https://github.com/longweekendlabs/clipivo/releases/latest)
 
+![Clipivo after a scan: three appearances of a made-up person marked on the timeline and listed as clips, with the Who, Output and Start pane on the right](docs/screenshots/hero.png)
+
 ## Pick who, pick how, press Start
 
 The right-hand pane has three steps: **Who**, **Output** and **Start**. Choose a saved person, or add a few screenshots of someone new, or grab the frame on screen. Choose one stitched video or separate clips, where to save, and how to name the files. Then press Start.
