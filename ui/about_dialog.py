@@ -9,6 +9,7 @@ from version import __website__ as WEBSITE_URL
 
 from core.downloads import APP_DIR
 
+from . import lwl_support
 from .styles import PALETTE
 
 
@@ -23,7 +24,7 @@ class AboutDialog(QDialog):
         layout.setSpacing(10)
 
         mark = QLabel()
-        mark.setPixmap(self._lwl_mark(52))
+        mark.setPixmap(self._lwl_logo(140))
         mark.setAlignment(Qt.AlignHCenter)
         mark.setToolTip("Long Weekend Labs")
         layout.addWidget(mark)
@@ -33,18 +34,18 @@ class AboutDialog(QDialog):
         font = QFont("Inter", 20)
         font.setBold(True)
         name.setFont(font)
-        name.setStyleSheet(f"color: {PALETTE['accent']};")
+        name.setStyleSheet(f"color: {PALETTE['accent']}; font-size: 22px; font-weight: 700;")
         layout.addWidget(name)
 
         version = QLabel(f"Version {__version__}  ·  {__tagline__}")
         version.setAlignment(Qt.AlignHCenter)
-        version.setStyleSheet(f"color: {PALETTE['muted']};")
+        version.setStyleSheet(f"color: {PALETTE['secondary']};")
         version.setToolTip("Clipivo application version")
         layout.addWidget(version)
 
         description = QLabel(
-            "A local-first Avidemux-style video cutter with reusable and per-video "
-            "character references. Face processing stays on this computer."
+            "Give Clipivo a few photos of someone, press Start, and it finds every time "
+            "they are on screen and saves those moments. Everything runs on this computer."
         )
         description.setWordWrap(True)
         description.setAlignment(Qt.AlignHCenter)
@@ -74,7 +75,7 @@ class AboutDialog(QDialog):
         )
         notice.setWordWrap(True)
         notice.setAlignment(Qt.AlignHCenter)
-        notice.setStyleSheet(f"color: {PALETTE['muted']}; font-size: 10px;")
+        notice.setStyleSheet(f"color: {PALETTE['secondary']}; font-size: 11px;")
         notice.setToolTip("Licence and face-model terms")
         layout.addWidget(notice)
 
@@ -98,9 +99,11 @@ class AboutDialog(QDialog):
         org = QLabel(f"Made with <span style='color:{PALETTE['accent']}'>♥</span> by {__org_name__}<br>{__copyright__}")
         org.setTextFormat(Qt.RichText)
         org.setAlignment(Qt.AlignHCenter)
-        org.setStyleSheet(f"color: {PALETTE['muted']};")
+        org.setStyleSheet(f"color: {PALETTE['secondary']};")
         org.setToolTip("Clipivo is a Long Weekend Labs project")
         layout.addWidget(org)
+
+        layout.addWidget(lwl_support.SupportBox(self))
 
         licence_button = QPushButton("Licence")
         licence_button.setToolTip("Show the full MIT licence")
@@ -132,6 +135,16 @@ class AboutDialog(QDialog):
         close.clicked.connect(dialog.accept)
         box.addWidget(close, 0, Qt.AlignRight)
         dialog.exec()
+
+    def _lwl_logo(self, size: int) -> QPixmap:
+        """The round Long Weekend Labs logo, or the drawn LWL mark if the file is missing."""
+        ratio = self.devicePixelRatioF()
+        pixmap = QPixmap(str(APP_DIR / "assets" / "brand" / "long-weekend-labs-logo.png"))
+        if pixmap.isNull():
+            return self._lwl_mark(52)
+        pixmap = pixmap.scaled(round(size * ratio), round(size * ratio), Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        pixmap.setDevicePixelRatio(ratio)
+        return pixmap
 
     @staticmethod
     def _lwl_mark(size: int) -> QPixmap:

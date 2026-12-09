@@ -51,6 +51,7 @@ from core.video_analysis import AppearanceMatch, find_end_of_appearance, find_fi
 from core.video_probe import ProbeError, probe_video
 
 from .about_dialog import AboutDialog
+from . import lwl_support
 from .batch_page import BatchExecutionWorker, BatchPage
 from core.batch import (
     OUTPUT_SUBFOLDER, VIDEO_SUFFIXES, BatchCharacterTarget, BatchConfiguration, BatchVideoEntry,
@@ -838,6 +839,9 @@ class MainWindow(QMainWindow):
         self._device_timer.setInterval(4000)
         self._device_timer.timeout.connect(self._refresh_device_badge)
         self._device_timer.start()
+        lwl_support.configure(__app_name__, PALETTE["accent"])
+        self.support_heart = lwl_support.SupportHeart(self._show_about, self)
+        status.addPermanentWidget(self.support_heart)
         brand = QLabel(f"{__app_name__} v{__version__}  ·  {__org_name__}  ")
         brand.setStyleSheet(f"color: {PALETTE['muted']};")
         brand.setToolTip("Clipivo version and Long Weekend Labs branding")

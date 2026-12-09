@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+- A Support section in About: the app stays free, and a Buy me a coffee button opens GitHub Sponsors. After two weeks of days you actually used the app, a small Support heart appears in the status bar for a week, at most every three months; "I already did" or "Don't remind me" stops it for good. Nothing is sent anywhere.
+
+### Changed
+- About shows the new round Long Weekend Labs logo, and its text and links are easier to read on the dark theme.
+- About describes what Clipivo does today.
+
 ## [0.7.7] - 2026-10-26
 
 ### Added
